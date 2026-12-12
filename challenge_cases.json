@@ -1,0 +1,12 @@
+[
+  {"id":"C01","note":"Natural phrasing outside the glossary; retain correct passage label even if coverage fails.","query":"The store was supposed to put the cash back on my card after I took the shoes in.","expected_id":"DSP-03","expected_status":"review_required"},
+  {"id":"C02","note":"Negated distractor and a valid route absent from the glossary.","query":"This is not an unknown merchant. I shut off my subscription but they billed me once more.","expected_id":"DSP-05","expected_status":"review_required"},
+  {"id":"C03","note":"Policy-relevant words are present, but approved duplicate phrasing is absent.","query":"I paid for one book and was billed on two settled records with different transaction references.","expected_id":"DSP-01","expected_status":"review_required"},
+  {"id":"C04","note":"A negated delivery phrase should not override damaged-item evidence.","query":"I never said the box never came. It showed up damaged.","expected_id":"DSP-08","expected_status":"review_required"},
+  {"id":"C05","note":"Continuing account-access issue described without an exact priority phrase.","query":"I cannot get into my account; unfamiliar entries are still posting.","expected_id":"OPS-09","expected_status":"priority_review"},
+  {"id":"C06","note":"A genuine multi-route report should remain unresolved.","query":"I was charged twice and the merchant also promised money back.","expected_id":null,"expected_status":"needs_clarification"},
+  {"id":"C07","note":"An unrelated question quotes a phrase from the glossary.","query":"I turned off auto renewal and do not have a dispute. Can I switch to another plan?","expected_id":null,"expected_status":"needs_clarification"},
+  {"id":"C08","note":"An intelligible description of unauthorized activity with no approved aliases.","query":"I was at work when the debit was made in another state; only I use the account.","expected_id":"DSP-02","expected_status":"review_required"},
+  {"id":"C09","note":"An ordinary direct phrase should still succeed in this suite.","query":"The receipt says one amount but the transaction has a different total.","expected_id":"DSP-06","expected_status":"review_required"},
+  {"id":"C10","note":"A supported priority phrase should bypass ordinary search.","query":"New entries are appearing and my card is missing.","expected_id":"OPS-09","expected_status":"priority_review"}
+]

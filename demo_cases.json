@@ -1,0 +1,8 @@
+[
+  {"id":"DEMO-01","title":"One lunch, two debits","query":"The cafe receipt is for one lunch, but my account shows two debits for that same purchase. Both entries appear to have posted."},
+  {"id":"DEMO-02","title":"Tracking says delivered","query":"The tracking says delivered but my porch was empty. I never got the order."},
+  {"id":"DEMO-03","title":"Possibly still active","query":"These entries are not my purchase. I lost access to my account and additional charges are appearing."},
+  {"id":"DEMO-04","title":"Two possible routes","query":"I was charged twice and the package arrived broken. I can't tell which part I should report."},
+  {"id":"DEMO-05","title":"Outside dispute scope","query":"Can someone send instructions for updating the profile picture and download my previous monthly statements?"},
+  {"id":"DEMO-06","title":"Seller promised money back","query":"The shop promised payback last Thursday, but the money back never appeared in my account."}
+]

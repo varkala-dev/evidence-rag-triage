@@ -2,28 +2,28 @@
 
 An offline portfolio prototype that retrieves fictional dispute policies, explains why it recommends a route or abstains, and ends at a human decision gate. It cannot determine fraud, approve a dispute, refund a payment, or change an account. No employer material, customer records, or real policy is used.
 
-**[Open the standalone demo file](docs/index.html)** · **[Inspect the evaluation report](artifacts/evaluation.json)**
+**[Open the standalone demo file](index.html)** · **[Inspect the evaluation report](evaluation.json)**
 
-The browser demo replays six exact CLI results. If GitHub shows the HTML source, download `docs/index.html` and open it locally, or use the local server command below. Pick **Tracking says delivered** and expand **Inspect the evidence trail** to see the hybrid result, then choose **Two possible routes** to see an abstention.
+The browser demo replays six exact CLI results. If GitHub shows the HTML source, download `index.html` and open it locally, or use the local server command below. Pick **Tracking says delivered** and expand **Inspect the evidence trail** to see the hybrid result, then choose **Two possible routes** to see an abstention.
 
 ## Quickstart
 
 Clone or download the repository and run these commands from its root. Use Python 3.10+. No dependencies, API keys, or model downloads.
 
 ```sh
-python3 -m evidence_rag triage --case DEMO-02
-python3 -m evidence_rag triage --query "I returned it and my refund never posted."
-python3 -m evidence_rag eval
-python3 -m unittest discover -s tests -v
+python3 cli.py triage --case DEMO-02
+python3 cli.py triage --query "I returned it and my refund never posted."
+python3 cli.py eval
+python3 -m unittest discover -v
 ```
 
-For the demo, open `docs/index.html` in a browser. Alternatively:
+For the demo, open `index.html` in a browser. Alternatively:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8000`. The demo uses only the six bundled cases; use the CLI to try other **fictional** cases. Run `node tests/demo_ui_smoke.cjs` for an optional JavaScript event-handler test with no Node packages. This smoke test does not verify browser layout.
+Then open `http://127.0.0.1:8000`. The demo uses only the six bundled cases; use the CLI to try other **fictional** cases. Run `node demo_ui_smoke.cjs` for an optional JavaScript event-handler test with no Node packages. This smoke test does not verify browser layout.
 
 ## How it works
 
@@ -52,8 +52,8 @@ Fictional report
 Reproduce the checked-in report with:
 
 ```sh
-python3 -m evidence_rag eval --json artifacts/evaluation.json
-python3 -m evidence_rag export-demo
+python3 cli.py eval --json evaluation.json
+python3 cli.py export-demo
 ```
 
 On the same 24 synthetic single-label cases over 10 policy passages:
@@ -71,12 +71,11 @@ Both methods use the same query, corpus, and expected passage. Hit@1 asks whethe
 
 | Path | Purpose |
 | --- | --- |
-| `evidence_rag/retrieval.py` | Tokenization, BM25, topic matching and rank fusion |
-| `evidence_rag/triage.py` | Intake, priority check, abstention and human gate |
-| `evidence_rag/data/` | Versioned fictional passages, glossary, cases and demo template |
-| `evidence_rag/evaluation.py` | Ranking metrics, routing regression and challenge failures |
-| `docs/index.html` | Generated, self-contained browser replay |
-| `tests/` | Policy, routing, CLI and generated-artifact regression tests |
-| `.github/workflows/ci.yml` | Proposed GitHub Actions verification on Python 3.10 and 3.12 |
+| `retrieval.py` | Tokenization, BM25, topic matching and rank fusion |
+| `triage.py` | Intake, priority check, abstention and human gate |
+| Root-level JSON and HTML files | Versioned fictional passages, glossary, cases and demo template |
+| `evaluation.py` | Ranking metrics, routing regression and challenge failures |
+| `index.html` | Generated, self-contained browser replay |
+| Root-level test files | Policy, routing, CLI and generated-artifact regression tests |
 
 The CLI does not echo the raw case description or write it to a file. Rejection of email-like strings and long identifiers is a coarse check, not privacy protection; command-line values can remain in local shell history. Use synthetic input only. A production extension would first need separately collected, reviewed labels, robust access-risk detection and adjudication boundaries owned by the operations team.

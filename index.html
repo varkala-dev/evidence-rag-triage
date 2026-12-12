@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Evidence Desk · Synthetic dispute triage</title>
+<style>
+:root{--ink:#153138;--muted:#4a6369;--teal:#075e56;--surface:#ffffff;--bg:#f2f6f4;--line:#d0dfd9;--soft:#e5f1ec;--warm:#fff4e5;--warm-text:#764414;--radius:15px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);line-height:1.55}a{color:var(--teal)}code{overflow-wrap:anywhere;color:var(--teal)}
+.shell{max-width:1120px;margin:auto;padding:0 24px}.mast{padding:35px 0 33px;background:#102e32;color:#f6fffb;border-bottom:5px solid #49bc99}.mast p{color:#bed8d2;max-width:620px;margin:12px 0 0}.meta,.eyebrow{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.meta{color:#9de3c3}.mast h1{font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.06;margin:14px 0 0;letter-spacing:-.05em}.eyebrow{color:var(--teal)}
+main{margin:26px auto 42px!important}.desk{display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px}.sidebar{align-self:start}.sidebar h2,.detail h2,.metrics h2{font-size:1.22rem;margin:3px 0 12px;letter-spacing:-.02em}.case-list{display:grid;gap:8px}button{font:inherit;width:100%;text-align:left;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px;background:#fff;cursor:pointer;font-size:.91rem}button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #197c69;outline-offset:3px}button[aria-pressed="true"]{border-color:var(--teal);background:var(--soft);font-weight:700}button small{color:var(--muted);display:block;font-weight:650;font-size:.69rem;letter-spacing:.08em}
+.detail section+section{border-top:1px solid var(--line);margin-top:21px;padding-top:18px}.detail-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.detail-head h2{margin:3px 0}.pill{font-weight:700;font-size:.78rem;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--teal)}.pill.priority_review,.pill.needs_clarification{background:var(--warm);color:var(--warm-text)}
+blockquote{margin:10px 0 0;padding:10px 13px;border-left:3px solid #79b69e;background:#f4f7f5;font-size:.94rem}h3{font-size:1rem;margin:0 0 5px}p{margin:6px 0}.next{font-weight:600}.muted{color:var(--muted);font-size:.9rem}.citation{padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:10px}.citation p:last-child{margin-bottom:0}.gate{background:#173c40;color:#f3fbf8;padding:12px 14px;border-radius:10px;margin-top:16px}.gate strong{color:#a7e5c9}.gate p{margin:2px 0 0}.gate .gate-detail{color:#d1e5df;font-size:.86rem}
+details{margin-top:17px}summary{cursor:pointer;font-weight:700;color:var(--teal)}ol{padding-left:22px}.trace li{padding:4px 0}.trace span{display:block}.candidates{padding-left:19px}.metrics{margin-top:20px}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.metric{background:#f2f7f4;border-radius:10px;padding:12px}.metric span{display:block;color:var(--muted);font-size:.82rem}.metric b{font-size:1.17rem}.footer{padding-top:15px;margin-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:675px){.desk{grid-template-columns:1fr}.case-list{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:0 14px}.mast{padding:25px 0}.panel{padding:15px}.metrics{margin-top:13px}main{margin-top:15px!important}}
+@media(max-width:330px){.case-list,.metric-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell">
+  <div class="meta">Portfolio demo &nbsp; / &nbsp; Synthetic data only</div>
+  <h1>Evidence Desk</h1>
+  <p>Trace a fictional dispute from intake to a cited recommendation for human review. See why the system proceeds, abstains, or flags a priority case.</p>
+</div></header>
+<main class="shell">
+  <div class="desk">
+    <aside class="panel sidebar">
+      <div class="eyebrow">Case library</div>
+      <h2>Choose a case</h2>
+      <div class="case-list" id="case-list"></div>
+      <noscript><p>Enable JavaScript to browse the six case replays.</p></noscript>
+    </aside>
+    <article class="panel detail" id="detail" aria-label="Selected case">
+      <p>Loading the local case replay…</p>
+    </article>
+  </div>
+  <p class="live" id="announce" role="status" aria-live="polite"></p>
+  <section class="panel metrics" aria-labelledby="metric-title">
+    <div class="eyebrow">Retrieval benchmark</div>
+    <h2 id="metric-title">Does the expected policy rank first?</h2>
+    <div class="metric-grid" id="metrics"></div>
+    <p class="muted">Small, author-written synthetic core set. These cases often use the curated glossary, so this is a reproducible smoke test, not a production estimate. </p>
+    <p class="muted" id="challenge"></p>
+  </section>
+  <footer class="footer">Offline replay of the exact Python results. No backend, external requests, model, real payments, or decisions.</footer>
+</main>
+<script type="application/json" id="case-data">{"cases":[{"id":"DEMO-01","title":"One lunch, two debits","query":"The cafe receipt is for one lunch, but my account shows two debits for that same purchase. Both entries appear to have posted.","result":{"status":"review_required","reason":"The report matches one fictional policy topic; no facts have been verified.","next_step":"Ask the reviewer to compare transaction references and confirm that both records settled.","citations":[{"id":"DSP-01","topic":"duplicate","version":"2026.01","title":"Duplicate posted transaction","passage":"When multiple settled records may represent the same purchase, a reviewer compares the merchant, amount, date and transaction references. A pending authorization is not a second settled record. If the transaction states are not known, obtain them before concluding that a duplicate exists."}],"candidates":[{"id":"DSP-01","title":"Duplicate posted transaction","score":0.19545,"bm25_rank":1,"concept_rank":1},{"id":"DSP-06","title":"Charged amount differs from receipt","score":0.08333,"bm25_rank":2,"concept_rank":null},{"id":"DSP-02","title":"Unrecognized transaction","score":0.07692,"bm25_rank":3,"concept_rank":null}],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"No phrase in the limited demo rule matched."},{"step":"Retrieve policies","detail":"Fused BM25 and domain-concept ranks. Candidate scores are not confidence."},{"step":"Check evidence support","detail":"One topic matched: duplicate (two debits)."},{"step":"Route","detail":"The report matches one fictional policy topic; no facts have been verified."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}},{"id":"DEMO-02","title":"Tracking says delivered","query":"The tracking says delivered but my porch was empty. I never got the order.","result":{"status":"review_required","reason":"The report matches one fictional policy topic; no facts have been verified.","next_step":"Ask the reviewer to collect the expected arrival date, order confirmation and any delivery record.","citations":[{"id":"DSP-04","topic":"delivery","version":"2026.01","title":"Goods not received","passage":"For a purchase where merchandise did not arrive, collect the order confirmation, expected delivery date and any delivery record. If the seller indicates that the parcel was delivered, preserve that claim and the account holder's statement separately. A reviewer determines the next step."}],"candidates":[{"id":"DSP-04","title":"Goods not received","score":0.18788,"bm25_rank":2,"concept_rank":1},{"id":"DSP-08","title":"Goods received but not as described","score":0.09091,"bm25_rank":1,"concept_rank":null},{"id":"DSP-03","title":"Promised credit not received","score":0.07692,"bm25_rank":3,"concept_rank":null}],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"No phrase in the limited demo rule matched."},{"step":"Retrieve policies","detail":"Fused BM25 and domain-concept ranks. Candidate scores are not confidence."},{"step":"Check evidence support","detail":"One topic matched: delivery (never got the order, porch was empty, tracking says delivered)."},{"step":"Route","detail":"The report matches one fictional policy topic; no facts have been verified."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}},{"id":"DEMO-03","title":"Possibly still active","query":"These entries are not my purchase. I lost access to my account and additional charges are appearing.","result":{"status":"priority_review","reason":"The report may describe a continuing account-access issue.","next_step":"Flag this report for priority account-safety review; no action has been taken.","citations":[{"id":"OPS-09","topic":"account_safety","version":"2026.01","title":"Possible continuing account-access incident","passage":"The account holder's report of lost access, a missing card or ongoing unrecognized activity warrants priority human review through the approved account-safety process. This instruction does not establish that the report is true or authorize action by an assistant."}],"candidates":[],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"Priority phrase matched; ordinary ranking skipped."},{"step":"Route","detail":"The report may describe a continuing account-access issue."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}},{"id":"DEMO-04","title":"Two possible routes","query":"I was charged twice and the package arrived broken. I can't tell which part I should report.","result":{"status":"needs_clarification","reason":"Multiple dispute topics are present; routing one could omit another.","next_step":"Ask the human reviewer to separate and verify the reported issues.","citations":[],"candidates":[{"id":"DSP-01","title":"Duplicate posted transaction","score":0.10455,"bm25_rank":null,"concept_rank":1},{"id":"DSP-08","title":"Goods received but not as described","score":0.09583,"bm25_rank":null,"concept_rank":2},{"id":"OPS-09","title":"Possible continuing account-access incident","score":0.09091,"bm25_rank":1,"concept_rank":null}],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"No phrase in the limited demo rule matched."},{"step":"Retrieve policies","detail":"Fused BM25 and domain-concept ranks. Candidate scores are not confidence."},{"step":"Check evidence support","detail":"Multiple topics matched: duplicate, quality."},{"step":"Route","detail":"Multiple dispute topics are present; routing one could omit another."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}},{"id":"DEMO-05","title":"Outside dispute scope","query":"Can someone send instructions for updating the profile picture and download my previous monthly statements?","result":{"status":"needs_clarification","reason":"The description does not support a specific dispute route.","next_step":"Ask for the reported issue and the transaction state; no policy was cited.","citations":[],"candidates":[{"id":"OPS-10","title":"Minimum necessary evidence","score":0.09091,"bm25_rank":1,"concept_rank":null}],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"No phrase in the limited demo rule matched."},{"step":"Retrieve policies","detail":"Fused BM25 and domain-concept ranks. Candidate scores are not confidence."},{"step":"Check evidence support","detail":"No approved topic phrasing matched."},{"step":"Route","detail":"The description does not support a specific dispute route."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}},{"id":"DEMO-06","title":"Seller promised money back","query":"The shop promised payback last Thursday, but the money back never appeared in my account.","result":{"status":"review_required","reason":"The report matches one fictional policy topic; no facts have been verified.","next_step":"Ask for the return or credit confirmation and have the reviewer check the original payment and credit status.","citations":[{"id":"DSP-03","topic":"refund","version":"2026.01","title":"Promised credit not received","passage":"When a seller says a credit was issued but no corresponding entry appears, capture the merchant's confirmation, the date, and the reference if available. Check the original payment record and the status of the credit. Do not promise that any credit will post."}],"candidates":[{"id":"DSP-03","title":"Promised credit not received","score":0.19545,"bm25_rank":1,"concept_rank":1},{"id":"OPS-09","title":"Possible continuing account-access incident","score":0.08333,"bm25_rank":2,"concept_rank":null},{"id":"DSP-02","title":"Unrecognized transaction","score":0.07692,"bm25_rank":3,"concept_rank":null}],"trace":[{"step":"Validate intake","detail":"Accepted short text for fictional policy lookup; claims are unverified."},{"step":"Check for ongoing access risk","detail":"No phrase in the limited demo rule matched."},{"step":"Retrieve policies","detail":"Fused BM25 and domain-concept ranks. Candidate scores are not confidence."},{"step":"Check evidence support","detail":"One topic matched: refund (money back, promised payback)."},{"step":"Route","detail":"The report matches one fictional policy topic; no facts have been verified."},{"step":"Human review gate","detail":"No decision or external action was taken."}],"human_gate":{"required":true,"adjudicated":false,"action_taken":false,"message":"A human must verify the case facts and choose any next action."}}}],"ranking":{"bm25":{"overall":{"n":24,"hit_at_1":0.4167,"recall_at_3":0.5833,"mrr":0.5028},"direct":{"n":8,"hit_at_1":1.0,"recall_at_3":1.0,"mrr":1.0},"paraphrase":{"n":8,"hit_at_1":0.25,"recall_at_3":0.375,"mrr":0.2917},"distractor":{"n":8,"hit_at_1":0.0,"recall_at_3":0.375,"mrr":0.2167}},"hybrid":{"overall":{"n":24,"hit_at_1":1.0,"recall_at_3":1.0,"mrr":1.0},"direct":{"n":8,"hit_at_1":1.0,"recall_at_3":1.0,"mrr":1.0},"paraphrase":{"n":8,"hit_at_1":1.0,"recall_at_3":1.0,"mrr":1.0},"distractor":{"n":8,"hit_at_1":1.0,"recall_at_3":1.0,"mrr":1.0}}},"challenge":{"matched":3,"total":10}}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("case-data").textContent);
+const byId = (id) => document.getElementById(id);
+const node = (tag, content, cls) => {
+  const el = document.createElement(tag);
+  if (content !== undefined) el.textContent = content;
+  if (cls) el.className = cls;
+  return el;
+};
+const statusLabels = {
+  review_required: "Human review required",
+  needs_clarification: "Abstained · needs clarification",
+  priority_review: "Priority human review",
+};
+const buttonList = [];
+for (const [i, item] of data.cases.entries()) {
+  const btn = node("button");
+  btn.type = "button";
+  btn.setAttribute("aria-controls", "detail");
+  btn.append(node("small", item.id), node("span", item.title));
+  btn.addEventListener("click", () => renderCase(i));
+  byId("case-list").append(btn);
+  buttonList.push(btn);
+}
+function renderCase(index) {
+  const { id, title, query, result } = data.cases[index];
+  buttonList.forEach((btn, i) => btn.setAttribute("aria-pressed", String(index === i)));
+  const main = byId("detail");
+  main.replaceChildren();
+  const intake = node("section");
+  intake.append(node("div", id + "  /  fictional report", "eyebrow"));
+  const head = node("div", undefined, "detail-head");
+  head.append(node("h2", title), node("span", statusLabels[result.status], "pill " + result.status));
+  intake.append(head, node("blockquote", query));
+  const evidence = node("section");
+  evidence.append(node("h3", "Recommended next step"), node("p", result.next_step, "next"),
+                  node("p", result.reason, "muted"));
+  for (const cite of result.citations) {
+    const item = node("div", undefined, "citation");
+    item.append(node("div", cite.id + "  /  v" + cite.version, "eyebrow"),
+                node("h3", cite.title), node("p", cite.passage));
+    evidence.append(item);
+  }
+  if (!result.citations.length) {
+    evidence.append(node("p", "No policy cited. Retrieval candidates are not supporting evidence.", "muted"));
+  }
+  const gate = node("div", undefined, "gate");
+  gate.append(node("strong", "Human decision gate"), node("p", result.human_gate.message),
+              node("p", "Adjudicated: no   •   External action taken: no", "gate-detail"));
+  evidence.append(gate);
+  const trace = node("details");
+  trace.append(node("summary", "Inspect the evidence trail"));
+  const steps = node("ol", undefined, "trace");
+  for (const state of result.trace) {
+    const step = node("li");
+    step.append(node("strong", state.step), node("span", state.detail, "muted"));
+    steps.append(step);
+  }
+  trace.append(steps);
+  if (result.candidates.length) {
+    const candidates = node("ul", undefined, "muted candidates");
+    for (const c of result.candidates) {
+      const label = c.id + " — " + c.title + " (BM25 rank " + (c.bm25_rank ?? "n/a")
+        + ", concept rank " + (c.concept_rank ?? "n/a") + ")";
+      candidates.append(node("li", label));
+    }
+    trace.append(node("h3", "Retrieved candidates in fused rank order"), candidates);
+  }
+  main.append(intake, evidence, trace);
+  byId("announce").textContent = title + ". " + statusLabels[result.status] + ".";
+}
+const labels = {bm25: "BM25 only", hybrid: "Hybrid · BM25 + concept matches"};
+for (const [mode, groups] of Object.entries(data.ranking)) {
+  const top = groups.overall;
+  const item = node("div", undefined, "metric");
+  item.append(node("span", labels[mode]), node("b", (100 * top.hit_at_1).toFixed(1) + "% Hit@1"),
+              node("span", top.n + " single-label fictional cases"));
+  byId("metrics").append(item);
+}
+byId("challenge").textContent = "Long-tail challenge suite: " + data.challenge.matched + "/" +
+  data.challenge.total + " routes and citations matched. Novel phrasing, negation, and priority coverage remain limitations.";
+renderCase(0);
+</script>
+</body>
+</html>

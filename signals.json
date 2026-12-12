@@ -1,0 +1,10 @@
+{
+  "duplicate": ["charged twice", "paid twice", "two postings", "two entries for one", "same purchase twice", "double charge", "duplicate charge", "two debits", "two identical", "second debit"],
+  "unrecognized": ["not mine", "don't recognize", "do not recognize", "unfamiliar purchase", "somebody else made", "never made this purchase", "never bought", "wasn't me", "unknown merchant", "not my purchase", "can't place this"],
+  "refund": ["refund", "money back", "reimbursement", "returned it", "returned the item", "give my money back", "seller reversed", "credit never arrived", "promised payback"],
+  "delivery": ["never arrived", "never got the order", "nothing turned up", "porch was empty", "no parcel", "box never came", "package missing", "tracking says delivered", "not received", "goods not received"],
+  "cancelled_subscription": ["cancelled my plan", "canceled my plan", "after i cancelled", "after i canceled", "renewed after", "stopped my membership", "turned off auto renewal", "quit the membership", "ended my trial"],
+  "amount": ["different total", "wrong amount", "receipt says", "more than agreed", "paid extra", "higher price", "overcharged", "doesn't match the invoice", "larger sum", "price mismatch"],
+  "pending": ["preauthorization", "still pending", "pending authorization", "security hold", "reserved funds", "temporary hold", "deposit freeze", "card hold"],
+  "quality": ["arrived broken", "wrong item", "not as described", "showed up damaged", "cracked screen", "sent the wrong", "doesn't work", "different from listing", "arrived unusable"]
+}

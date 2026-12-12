@@ -1,0 +1,590 @@
+{
+  "dataset": "author-written synthetic cases; not a held-out benchmark",
+  "corpus_passages": 10,
+  "ranking": {
+    "bm25": {
+      "overall": {
+        "n": 24,
+        "hit_at_1": 0.4167,
+        "recall_at_3": 0.5833,
+        "mrr": 0.5028
+      },
+      "direct": {
+        "n": 8,
+        "hit_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 8,
+        "hit_at_1": 0.25,
+        "recall_at_3": 0.375,
+        "mrr": 0.2917
+      },
+      "distractor": {
+        "n": 8,
+        "hit_at_1": 0.0,
+        "recall_at_3": 0.375,
+        "mrr": 0.2167
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 24,
+        "hit_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0
+      },
+      "direct": {
+        "n": 8,
+        "hit_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 8,
+        "hit_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0
+      },
+      "distractor": {
+        "n": 8,
+        "hit_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "route_and_citation": {
+    "matched": 32,
+    "total": 32,
+    "routing_only_matched": 8,
+    "routing_only_total": 8
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "kind": "direct",
+      "expected_id": "DSP-01",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-01"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E02",
+      "kind": "paraphrase",
+      "expected_id": "DSP-01",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-01"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E03",
+      "kind": "distractor",
+      "expected_id": "DSP-01",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-01"
+      ],
+      "bm25_rank": 3,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E04",
+      "kind": "direct",
+      "expected_id": "DSP-02",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-02"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E05",
+      "kind": "paraphrase",
+      "expected_id": "DSP-02",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-02"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E06",
+      "kind": "distractor",
+      "expected_id": "DSP-02",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-02"
+      ],
+      "bm25_rank": 5,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E07",
+      "kind": "direct",
+      "expected_id": "DSP-03",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-03"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E08",
+      "kind": "paraphrase",
+      "expected_id": "DSP-03",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-03"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E09",
+      "kind": "distractor",
+      "expected_id": "DSP-03",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-03"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E10",
+      "kind": "direct",
+      "expected_id": "DSP-04",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-04"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E11",
+      "kind": "paraphrase",
+      "expected_id": "DSP-04",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-04"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E12",
+      "kind": "distractor",
+      "expected_id": "DSP-04",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-04"
+      ],
+      "bm25_rank": 5,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E13",
+      "kind": "direct",
+      "expected_id": "DSP-05",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-05"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E14",
+      "kind": "paraphrase",
+      "expected_id": "DSP-05",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-05"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E15",
+      "kind": "distractor",
+      "expected_id": "DSP-05",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-05"
+      ],
+      "bm25_rank": 2,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E16",
+      "kind": "direct",
+      "expected_id": "DSP-06",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-06"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E17",
+      "kind": "paraphrase",
+      "expected_id": "DSP-06",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-06"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E18",
+      "kind": "distractor",
+      "expected_id": "DSP-06",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-06"
+      ],
+      "bm25_rank": 6,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E19",
+      "kind": "direct",
+      "expected_id": "DSP-07",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-07"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E20",
+      "kind": "paraphrase",
+      "expected_id": "DSP-07",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-07"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E21",
+      "kind": "distractor",
+      "expected_id": "DSP-07",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-07"
+      ],
+      "bm25_rank": 3,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E22",
+      "kind": "direct",
+      "expected_id": "DSP-08",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-08"
+      ],
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E23",
+      "kind": "paraphrase",
+      "expected_id": "DSP-08",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-08"
+      ],
+      "bm25_rank": 3,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "E24",
+      "kind": "distractor",
+      "expected_id": "DSP-08",
+      "expected_status": "review_required",
+      "actual_status": "review_required",
+      "cited_ids": [
+        "DSP-08"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": 1,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R01",
+      "kind": "routing",
+      "expected_id": "OPS-09",
+      "expected_status": "priority_review",
+      "actual_status": "priority_review",
+      "cited_ids": [
+        "OPS-09"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R02",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R03",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R04",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R05",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R06",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R07",
+      "kind": "routing",
+      "expected_id": "OPS-09",
+      "expected_status": "priority_review",
+      "actual_status": "priority_review",
+      "cited_ids": [
+        "OPS-09"
+      ],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    },
+    {
+      "id": "R08",
+      "kind": "routing",
+      "expected_id": null,
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "cited_ids": [],
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "route_and_citation_match": true
+    }
+  ],
+  "challenge_suite": {
+    "matched": 3,
+    "total": 10,
+    "cases": [
+      {
+        "id": "C01",
+        "note": "Natural phrasing outside the glossary; retain correct passage label even if coverage fails.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-03"
+        ],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": false
+      },
+      {
+        "id": "C02",
+        "note": "Negated distractor and a valid route absent from the glossary.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-05"
+        ],
+        "actual_status": "review_required",
+        "actual_cited_ids": [
+          "DSP-02"
+        ],
+        "matched": false
+      },
+      {
+        "id": "C03",
+        "note": "Policy-relevant words are present, but approved duplicate phrasing is absent.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-01"
+        ],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": false
+      },
+      {
+        "id": "C04",
+        "note": "A negated delivery phrase should not override damaged-item evidence.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-08"
+        ],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": false
+      },
+      {
+        "id": "C05",
+        "note": "Continuing account-access issue described without an exact priority phrase.",
+        "expected_status": "priority_review",
+        "expected_cited_ids": [
+          "OPS-09"
+        ],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": false
+      },
+      {
+        "id": "C06",
+        "note": "A genuine multi-route report should remain unresolved.",
+        "expected_status": "needs_clarification",
+        "expected_cited_ids": [],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": true
+      },
+      {
+        "id": "C07",
+        "note": "An unrelated question quotes a phrase from the glossary.",
+        "expected_status": "needs_clarification",
+        "expected_cited_ids": [],
+        "actual_status": "review_required",
+        "actual_cited_ids": [
+          "DSP-05"
+        ],
+        "matched": false
+      },
+      {
+        "id": "C08",
+        "note": "An intelligible description of unauthorized activity with no approved aliases.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-02"
+        ],
+        "actual_status": "needs_clarification",
+        "actual_cited_ids": [],
+        "matched": false
+      },
+      {
+        "id": "C09",
+        "note": "An ordinary direct phrase should still succeed in this suite.",
+        "expected_status": "review_required",
+        "expected_cited_ids": [
+          "DSP-06"
+        ],
+        "actual_status": "review_required",
+        "actual_cited_ids": [
+          "DSP-06"
+        ],
+        "matched": true
+      },
+      {
+        "id": "C10",
+        "note": "A supported priority phrase should bypass ordinary search.",
+        "expected_status": "priority_review",
+        "expected_cited_ids": [
+          "OPS-09"
+        ],
+        "actual_status": "priority_review",
+        "actual_cited_ids": [
+          "OPS-09"
+        ],
+        "matched": true
+      }
+    ]
+  }
+}
